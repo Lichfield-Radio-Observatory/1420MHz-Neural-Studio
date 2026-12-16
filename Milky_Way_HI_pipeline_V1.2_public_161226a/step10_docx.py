@@ -364,6 +364,11 @@ def main():
     sub = doc.add_paragraph()
     r = sub.add_run("Neural-network analysis of 21 cm hydrogen-line drift scans, 2024")
     r.italic = True; r.font.color.rgb = GREY
+    ex = doc.add_paragraph()
+    ex.add_run("Experimental machine-learning analysis. ").bold = True
+    ex.add_run("The networks learned from limited data (one small telescope), and the results are approximations that "
+               "can be wrong: not an authoritative account of the Milky Way, nor a new measurement of it. Agreement with "
+               "established results checks the method; disagreement most likely comes from the method or the data.")
     b = Builder(doc)
     b.feed(body)
     b.close()

@@ -62,6 +62,8 @@ def setup_logging():
                                                             sys.version.split()[0]))
     print('Copyright (C) 2026 Andrew Thornett. Free software under the GNU AGPL-3.0, with ABSOLUTELY NO WARRANTY;'
           ' see LICENSE.txt and LICENSING.txt.')
+    print('EXPERIMENTAL machine-learning project: the networks learn from limited data, and their results are')
+    print('approximations that can be wrong - not new measurements of the Milky Way. See DISCLAIMER.txt.')
     print('Log file:', fn)
     return fn
 
@@ -146,7 +148,7 @@ def selftest():
         return False
 
 
-BUNDLED_GRC_SHA256 = {'1420MHz_Neural_Studio_V1.0.grc': '1dfea6f62933f7cfbc1e956703997783708561719188248fa353d737d749671d', '1420MHz_Neural_Studio_V1.0_small_blocks.grc': '1be3308d7027bf7f5767ad59aa0f7e5bd94eff5d6bca4f4392092678971fb533'}      # written by the package build
+BUNDLED_GRC_SHA256 = {'1420MHz_Neural_Studio_V1.0.grc': '2e377e9d4e9c5433c582a2d80d13503ae098e3dac93fe15cf5f41a299f70b32e', '1420MHz_Neural_Studio_V1.0_small_blocks.grc': '7ec378e7ac265bde2b5faa1f587342829af8e92c10cc639f860e67c5f75d7048'}      # written by the package build
 
 
 def grc_trust(path):

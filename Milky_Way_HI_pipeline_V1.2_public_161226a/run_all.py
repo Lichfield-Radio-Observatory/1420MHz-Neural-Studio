@@ -40,6 +40,8 @@ def run(script, *args, env=None, log=None):
 
 
 def main():
+    print("EXPERIMENTAL machine-learning analysis: the networks learn from limited data (one small telescope), and\n"
+          "the Galaxy model, laws and maps are approximations that can be wrong. See DISCLAIMER.txt.\n", flush=True)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", help="folder containing ezCol .txt files (default: D:/LRO-H1-test-data/data)")
     ap.add_argument("--force", action="store_true", help="redo all steps from the raw files")

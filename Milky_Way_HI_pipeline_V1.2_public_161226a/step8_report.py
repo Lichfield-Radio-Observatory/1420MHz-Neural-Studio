@@ -197,6 +197,7 @@ summary{{cursor:pointer;color:var(--acc);min-height:44px;display:flex;align-item
 </style></head><body>
 <header class="band"><div class="wrap">
 <h1>{headline}</h1>
+<p class="note"><b>Experimental machine-learning analysis.</b> The networks learned from limited data (one small telescope), and everything below is an approximation that can be wrong: it is not an authoritative account of the Milky Way, nor a new measurement of it. Agreement with established results checks the method; disagreement most likely comes from the method or the data. See the established hydrogen surveys and the peer-reviewed literature.</p>
 <p class="lede">LRO-H1 drift scans from January to November 2024 ({len(DECS)} declination tracks, Dec {DECS[0]:+.1f}° to {DECS[-1]:+.1f}°) were calibrated, checked for interference, and fitted by a physics-informed neural Galaxy model that is ray-traced through the telescope's own 14.7° beam. Symbolic regression then turned each learned field into an explicit law.</p>
 <div class="figs">
 <div><b>{laws['V0'][0]:.0f} km/s</b><span>circular speed at the Sun (adopted from Sgr A*, ± {laws['V0_adopted'][1]:.0f})</span></div>

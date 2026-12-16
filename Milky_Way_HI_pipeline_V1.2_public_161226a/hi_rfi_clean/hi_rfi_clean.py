@@ -802,6 +802,8 @@ def _plot(res, fn, title, window):
 
 
 def main(argv=None):
+    sys.stderr.write("EXPERIMENTAL machine-learning software: the network learned from limited data, and its flags\n"
+                     "and repairs are approximations that can be wrong. Check results against the raw data. See DISCLAIMER.txt.\n")
     ap = argparse.ArgumentParser(description="Neural-network RFI removal for hydrogen-line (ezCol) data.")
     ap.add_argument("inputs", nargs="+", help="ezCol .txt files or folders containing them")
     ap.add_argument("-o", "--out", default="rfi_cleaned")
