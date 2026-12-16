@@ -1,0 +1,30 @@
+1420MHz Neural Studio V1.0 BETA (121226) - RELEASE TEST REPORT
+Tested 12 Dec 2026 on Windows 10 Pro, Python 3.14, PyQt5 5.15.11, numpy, scipy, matplotlib, torch, astropy, plotly,
+python-docx; the Standalone engine (grlite) with an off-screen display. GNU Radio itself is not installed on the test
+computer, so the two .grc files were tested in the Standalone engine only (the same blocks run in GNU Radio Companion).
+
+1. Standalone launcher: neural_studio.py --selftest ......................................... OK
+   all packages found; window test OK; self-test of the built-in network on a synthetic drift scan with a
+   drifting hydrogen line, a short burst and a drifting carrier: interference found 100%, clean pixels flagged
+   0.24%, hydrogen line flagged 0.00%.
+2. Both flowgraphs, as shipped (SHA-256 recognised by the launcher) ................................ OK
+   1420MHz_Neural_Studio_V1.0.grc               13 blocks, window with 7 tabs, title, header, feedback button
+   1420MHz_Neural_Studio_V1.0_small_blocks.grc  27 blocks, the same window
+3. Manuals window (F1) opens the embedded manuals, at the Standalone manual, with its contents ...... OK
+4. Clean tab, LRO-H1 file 240105 (ezCol), hydrogen protection auto, gaps up to 5, extrapolate 3 ...... OK
+   protection: Galactic HI window along the scan (l 99-147 deg); 23 spectra estimated per stream (17 in gaps,
+   3 at each end), the same as the stand-alone hi_rfi_clean.py; before / after picture shown.
+4b. Clean tab output names, in both flowgraphs: name pattern {name}_clean_{date} -> <name>_clean_121226.txt;
+   the same again -> _a added to the cleaned file, picture and mask together (nothing overwritten);
+   Save as ("Jan5 clean scan.txt" in another folder) -> file, picture and mask saved there under that name;
+   rfi_summary.csv records where each file went; the renamed file is byte-identical to a standard clean .. OK
+5. Review & teach: analysis of the same file, marks added and drawn, model marked "not saved" ........ OK
+6. Milky Way tab: analysis scripts installed from the program into a project folder; results shown ... OK
+7. 3D maps tab: step12_arms3d.py and step13_surface3d.py --extrapolate both, annotated, run from the
+   program in the project folder (14 s and 23 s); 3D map pictures shown; interactive HTML written ...... OK
+8. Model tab: summary and training history of the built-in network ................................... OK
+9. Installer scripts: .sh files pass "bash -n"; the Windows installer was checked by reading (not run,
+   to leave the shared Python runtime of the other Standalone programs unchanged) ...................... checked
+Not tested here: training from the Train tab inside the window (the training script itself was tested
+separately), a full Milky Way analysis run from the window (about an hour; the steps were run separately),
+GNU Radio Companion itself.

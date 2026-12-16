@@ -1,0 +1,11 @@
+1420MHz Neural Studio V1.0 BETA (121226) - DISCLAIMER
+
+PERMANENT BETA. This is amateur-produced software, given free in the hope that it is useful, with NO GUARANTEE of any
+kind. No liability is accepted for any damage or loss from its use (to your data, computer or anything else), and its
+security is not guaranteed. Use it at your own risk.
+
+The results of the neural networks - interference flags, repaired and estimated spectra, the Galaxy model, its laws
+and its 3D maps (especially the extrapolated parts) - are estimates. Check them against your own judgement before
+relying on them.
+
+Please report problems and ideas: Feedback... in the program, or email contact@astronomy.me.uk (astronomy.me.uk).
