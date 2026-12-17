@@ -48,7 +48,7 @@ The [latest release](../../releases/latest) has:
 
 ## The RFI tools on their own
 
-The same neural-network interference cleaning is available on its own (a desktop program, a one-file command-line tool, GNU Radio blocks and a C++ library) in [HI-RFI-Cleaner](https://github.com/athornett/HI-RFI-Cleaner).
+The same neural-network interference cleaning is available on its own (a desktop program, a one-file command-line tool, GNU Radio blocks and a C++ library) in [HI-RFI-Cleaner](https://github.com/Lichfield-Radio-Observatory/HI-RFI-Cleaner).
 
 ## Version note
 
