@@ -1,0 +1,37 @@
+1420MHz Neural Studio V1.2 BETA (171226) - public LRO-H1 build - RELEASE TEST REPORT
+Tested 17 Dec 2026 on Windows 10 Pro, Python 3.14, PyQt5 5.15, matplotlib 3.11, plotly 7.0, as for V1.0 and V1.1: the
+Standalone engine (grlite) with an off-screen display (run_grlite.py from the Galaxy Studio V1.6 build scripts,
+QT_QPA_PLATFORM=offscreen, a fresh temporary home folder for every run), on the packaged Standalone folder of this
+release. GNU Radio is not installed on the test computer, so the .grc files were run in the Standalone engine only
+(the same files as in the two GRC folders: SHA-256 checked identical).
+
+This build: the built-in interference network is the LRO-H1 network (LRO-H1_default.hirfi, threshold 0.796), the
+same network as in V1.0 (weights identical; replay memory identical within float16 rounding).
+New in V1.2: the Stacked spectra tab; the Milky Way analysis scripts of pipeline V1.3 (with stacked_spectra.py);
+marked as an experimental machine-learning project; contact address contact@astronomy.me.uk throughout.
+
+1. neural_studio.py --selftest (packaged Standalone folder) ........................................ OK
+   all packages found; window test OK; built-in network: flag threshold 0.796; synthetic drift scan: interference
+   found 100%, clean pixels flagged 0.23%, hydrogen line flagged 0.00%; stacked-spectra view (new): traces per stack
+   l 90, b 11, drift 72, Rt 46; distance axis with tilt and a 3D view drawn - OK.
+   Note: V1.0 printed 0.24% because its self-test ran at threshold 0.5 (it did not load the network's calibrated
+   threshold first); this build at threshold 0.5 gives exactly the V1.0 numbers (100% / 0.24% / 0.00%).
+2. Both flowgraphs, as shipped, off-screen (fresh home folder), with the LRO-H1 drift scans of the test data set and
+   the results of the Milky Way analysis (map 1, and map 2 for the comparison) .......................... OK
+   window title "1420MHz Neural Studio V1.2 BETA (171226)"; tabs Clean, Review & teach, Train, Model, Milky Way,
+   3D maps, Stacked spectra, About; network "LRO-H1 default", threshold 0.7959; Model tab: Back to the built-in
+   network (no second network); About tab: Status: Experimental paragraph, contact@astronomy.me.uk.
+   Clean of 240105 (ezCol) and Review & teach of the same file: OK.
+   Stacked spectra, both flowgraphs: stack by l (36 traces, 3 arm ridge-lines), b (48), drift-scan order (309) and
+   tangent-point radius (26 traces, 3 arm ridges), each in 2D and 3D; x axis frequency, kinematic distance (also near
+   only) and Galactocentric radius; residuals + smoothing + normalise + tilt; 3D ribbons / lines / surface coloured
+   by position and by power; click on a trace (front-most visible trace picked; spectrum window opens); interactive
+   3D HTML written; CSV and SVG export; comparison with map 2 (one stack two colours, and side by side); animation
+   starts and stops; GIF written; the 3D maps tab's Stacked spectra button opens the tab.
+   40 checks per flowgraph (main and small blocks), 0 failed; the manuals window (F1) has the embedded V1.2 manuals.
+3. Release ZIP: integrity test of every member (zipfile testzip) and SHA-256 of every file against
+   RELEASE_MANIFEST_SHA256.json; the launcher's bundled-flowgraph SHA-256 table against the two .grc files ....... OK
+4. Deep scan of the release ZIP (every file, nested ZIP archives, the base64 / zlib payloads inside the .grc files -
+   embedded scripts, network, manuals - and the text of the Word manuals) for names of other data sets and
+   observers, private addresses and draft papers ..................................................... no hits
+Not tested here (unchanged): Train (needs a long run), the installers, GNU Radio Companion itself.
