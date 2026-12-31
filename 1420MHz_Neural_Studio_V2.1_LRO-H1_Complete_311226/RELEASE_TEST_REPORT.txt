@@ -1,0 +1,395 @@
+1420MHz Neural Studio V2.1 BETA, 31 December 2026: what was tested
+===================================================================
+New in V2.1: the Declination scan tab also scans along a circle of right ascension (from pole to pole), a circle of
+elevation for an observer and a time, and any great circle at an angle to the celestial equator. Only the two blocks of
+that tab (ns_decscan_core, ns_tab_decscan) are changed, the same text in both flowgraphs.
+
+Compared with V2.0, automatically:
+- All modules of both flowgraphs (21 and 45 blocks): once version numbers are taken away, only ns_decscan_core,
+  ns_tab_decscan and the embedded manuals differ. The flowgraphs in the Standalone folder are the same files as those in
+  the GRC folders.
+
+The Declination scan tab, on Windows 10, four times with the same result: both flowgraphs in the Standalone edition (Python
+3.14), and both in GNU Radio 3.10 without a visible window. All passed (80 checks each in the Standalone edition, 77 in GNU
+Radio, where plotly is missing). New in this version:
+- Scan along has four kinds, a circle of declination at first; only the fields of the chosen kind are shown.
+- Right ascension 4 h from the LAB survey through a 15 degree beam: 181 places from -90 to +90 degrees; all speeds together
+  within 0.01 % of a sum made in the test straight from the table of the survey; at Dec +40 exactly the numbers of the
+  drift scan at +40, and at its two ends those of the drift scans at the poles.
+- A great circle at 0 degrees gives exactly the numbers of the drift scan at Dec 0. At 90 degrees from 6 h it goes through
+  both poles and gives the numbers of the circle of right ascension 6 h. At 62.9 degrees from 18.86 h it is the plane of the
+  Milky Way (Galactic latitude within 0.05 degree) and has 4.6 times the hydrogen of the celestial equator.
+- A circle of elevation 45 degrees seen from 52.5 N, 1.5 W (the example place) on 31 Dec 2026 20:00 UTC: sidereal time
+  2.5839 h (Astropy gives 2.5838); the places agree with a second calculation made in the test another way to a millionth of
+  a degree; they are moved by up to 0.38 degree to J2000 for precession; the hydrogen is within 0.01 % of the sum made in
+  the test. Elevation 90 gives the zenith at every azimuth. From the north pole a circle of elevation 30 is the circle
+  of declination +30 (within 0.15 degree, the precession). A southern observer (33.9 S, 151.2 E) was drawn too.
+- Before the build, the places of four circles of elevation (latitudes +52.5, -33.9, 0 and +70) were compared with Astropy
+  (AltAz to ICRS, no air): at most 0.007 degree apart. This is not part of the release test, because GNU Radio's Python has
+  no Astropy.
+- Plates of all three new kinds saved in the portrait and the wide form, with details on the title: every line is inside
+  the plate. CSV tables: the place along the scan, right ascension and declination of each place, then the speeds, with
+  the numbers of the plate. SVG, and the 3D page for the web browser (Standalone edition only).
+- Recordings (the LRO-H1 project of 2024, 14 drift scans) along right ascension 5 h, along elevation 60 degrees and along a
+  great circle at 30 degrees: 37 of 181, 91 of 180 and 65 of 180 places lie within 2 degrees of a drift scan. Every place
+  was compared with the test's own choice: those have exactly the numbers of that drift scan at that right ascension, all
+  others are empty, and the tab says how many have data. The neural model the same way. A circle far from every drift
+  scan: a plain message, and no plate.
+- Dates from the project for these circles: the first and last day of all recordings. The new settings are kept.
+- Everything that V2.0's test checked, again with the same numbers: circles of declination from the LAB survey, the
+  recordings and the neural model, the details on the title, the saved files.
+
+The rest of the program, again:
+- grcc of GNU Radio 3.10 compiled both flowgraphs. The Calibrate tab test passed four times. The tour film check drew its
+  18 pictures with 0 faults. The self-test passed (hydrogen line flagged 0.00 %), and so did the test of the stacked
+  spectra, the channel rule and the headers of a real recording cleaned with both flowgraphs and with hi_rfi_clean.py.
+- The four manuals were printed to PDF with Word (25, 25, 24 and 4 pages), and the pages with new text and the new
+  pictures were looked at.
+- The whole set of tests was run twice: once on a first build, and again on this one after the new part of the manual was
+  moved below the list of fields. Both times everything passed.
+
+Not tested: a circle of elevation against a real aerial turned in azimuth; refraction near the horizon is left out; the
+places of the stars on the charts against a catalogue; the 3D page in GNU Radio's Python; the buttons that open a file
+dialogue; recordings of other telescopes; southern recordings; the whole Milky Way analysis (unchanged since V1.8); Linux
+and macOS; the installers on a computer without Python. The tour film does not show the Declination scan tab.
+
+======================================================================================================================
+THE V2.0 REPORT
+
+1420MHz Neural Studio V2.0 BETA, 31 December 2026: what was tested
+===================================================================
+New in V2.0: the title of a plate of the Declination scan tab can give the observatory, its location, the dates, the author
+or scientist, and the equipment. Only the two blocks of that tab (ns_decscan_core, ns_tab_decscan) are changed, the same
+text in both flowgraphs.
+
+Compared with V1.9, automatically:
+- All modules of both flowgraphs (21 and 45 blocks): once version numbers are taken away, only ns_decscan_core,
+  ns_tab_decscan and the embedded manuals differ. The analysis scripts (pipeline V1.6) and the built-in network are the
+  same, byte for byte. The flowgraphs in the Standalone folder are the same files as those in the GRC folders.
+
+The Declination scan tab, on Windows 10, four times with the same result: both flowgraphs in the Standalone edition (Python
+3.14), and both in GNU Radio 3.10 without a visible window. All passed (47 checks each in the Standalone edition, 45 in GNU
+Radio, where plotly is missing). New in this version:
+- The five fields are there and empty at first. With all five filled in, the plate has the details under its title, in the
+  order observatory, location, dates, author, equipment: two lines on a portrait plate, one on a wide plate. The title,
+  the line that says where the hydrogen comes from, and the foot of the plate are as before. The pictures begin lower, no
+  line lies on another line or on a picture, and every line is inside the plate.
+- One field only: one line. Five fields of 120 letters each: four lines at most, written smaller so that they stay inside
+  the plate. Spaces at the ends and double spaces are taken away.
+- The CSV table has one line of the heading for each detail, then the same numbers as before. The 3D page for the web
+  browser has the details under its title (Standalone edition only).
+- Dates from the project: for four declinations the first and the last day of the drift scan nearest to it were compared
+  with days worked out in the test from the times in the project: the same (for example 26 Jun 2024 to 29 Jun 2024 for the
+  drift scan at +41.4). A project without results: a plain message, and the field stays as it was.
+- The details are kept with the settings. A plate from the recordings with details was saved and looked at.
+- Everything that V1.9's test checked, again with the same numbers: the LAB survey at seven declinations against a sum
+  made in the test (0.00 %), five drift scans and the neural model against the files of the project, a declination that
+  was not recorded, the saved PNG, SVG, PDF and CSV files, recordings against LAB over 14 drift scans (correlation 0.86 to
+  0.99, median 0.99; recordings / LAB 0.50 to 1.30, median 0.76).
+
+The rest of the program, again:
+- grcc of GNU Radio 3.10 compiled both flowgraphs. The Calibrate tab test passed four times (both flowgraphs, Standalone and
+  GNU Radio). The tour film check drew its 18 pictures with 0 faults. The self-test passed (interference found, hydrogen
+  line flagged 0.00 %), and so did the test of the stacked spectra, the channel rule and the headers of a real recording
+  cleaned with both flowgraphs and with hi_rfi_clean.py.
+- The four manuals were printed to PDF with Word (23, 23, 23 and 4 pages), and the pages with new text and the two new
+  pictures were looked at.
+
+Not tested: the places of the stars on the chart against a catalogue; the 3D page in GNU Radio's Python (plotly is not
+installed there); the buttons that open a file dialogue; recordings of other telescopes; southern recordings; the whole
+Milky Way analysis (unchanged since V1.8); Linux and macOS; the installers on a computer without Python. The tour film does
+not show the Declination scan tab.
+
+======================================================================================================================
+THE V1.9 REPORT
+
+1420MHz Neural Studio V1.9 BETA, 31 December 2026: what was tested
+===================================================================
+New in V1.9: the tab Declination scan. Two modules are new in each flowgraph (ns_decscan_core, ns_tab_decscan), the same
+text in both. The window has one more tab, and ns_finish hands it the blocks.
+
+Compared with V1.8, automatically:
+- All 62 modules of both flowgraphs: once version numbers and dates are taken away, only these differ: the window (ns_gui,
+  ns_window: the new tab), ns_finish, one sentence of the About tab (the LAB survey is now used by two tabs), one comment in
+  film_pack, and the embedded manuals. The analysis scripts (pipeline V1.6) and the built-in network are the same, byte for
+  byte.
+
+The Declination scan tab, on Windows 10, four times with the same result: both flowgraphs in the Standalone edition (Python
+3.14), and both in GNU Radio 3.10 without a visible window. All passed:
+- The LAB survey through a 15 degree beam at declinations +90, +60, +41.3, 0, -30, -62.5 and -90: at twelve right
+  ascensions the brightness, all speeds together, is the same (within 0.01 %) as a sum made in the test straight from the
+  table of the survey. At the poles every right ascension is the same. At +60 the brightest place lies in the Milky Way
+  (right ascension 22.1 h, Galactic latitude +3 degrees).
+- Recordings: a project with the LRO-H1 recordings of 2024 (results of pipeline V1.4, 14 drift scans). Five drift scans and the
+  neural model of one were compared with the files of the project: the same numbers. Kelvin scale 398 K, from the hydrogen
+  near the Sun.
+- Recordings against the LAB survey through a 14.9 degree beam, all speeds together, 14 drift scans: the correlation along
+  right ascension is 0.86 to 0.99 (median 0.99). The recordings are 0.50 to 1.30 times as bright as LAB (median 0.76): the
+  scale of the Milky Way analysis is rough, as the manual says.
+- A declination that was not recorded (+52): the nearest drift scan (+41.4) is drawn, the tab says so in red, and the title
+  of the plate gives +41.4. A project folder without results: a plain message, and no plate.
+- Plates saved as PNG (portrait 1800 x 2700, wide), SVG and PDF; the table as CSV with the numbers of the plate (180 right
+  ascensions, 40 speeds). The 3D page for the web browser in the Standalone edition (plotly). The settings are kept.
+- The places where the names of the 88 constellations are written lie in those constellations (Astropy), and the change from
+  right ascension and declination to Galactic coordinates agrees with Astropy within 0.0001 degree.
+- Sample plates were looked at: LAB at +60 and -30, recordings and neural model near +40, portrait and wide.
+
+The tests of V1.8, repeated on Windows 10 with V1.9. All passed:
+- The Calibrate tab, four times with the same result as before (both flowgraphs, Standalone edition and GNU Radio 3.10).
+- A real recording cleaned with both flowgraphs and with the script hi_rfi_clean.py: the same result, channel 128 on
+  1420.405 MHz. The rule for the frequencies: calculated headers of several bandwidths.
+- The self-test: interference found 100%, clean pixels flagged 0.23%, hydrogen line flagged 0.00%.
+- Both flowgraphs compiled with GNU Radio Companion's compiler.
+- The film of the tour prepared in the Standalone edition without a fault (18 pictures). The tour does not show the new tab.
+- The manuals were printed to PDF, and the pages with new text were looked at.
+
+Not tested: the places of the 92 stars on the chart were not checked against a catalogue (they are for finding one's way);
+the 3D page in GNU Radio's Python (plotly is not installed there); the buttons that open a file dialogue; recordings of other
+telescopes; southern recordings (the LAB survey was drawn for southern declinations, but no southern project exists here);
+the whole Milky Way analysis was not run again; Linux and macOS; the installers on a computer without Python.
+
+======================================================================================================================
+THE V1.8 REPORT
+
+1420MHz Neural Studio V1.8 BETA, 30 December 2026: what was tested
+===================================================================
+New in V1.8: the analysis scripts have no fixed observing site any more (pipeline V1.6). step0_beam.py and fig_sun.py take
+the Sun as seen from the centre of the Earth.
+
+Compared with V1.7, automatically:
+- All 120 modules and analysis scripts of both flowgraphs and of the Standalone edition: once comments, descriptions and
+  version numbers are taken away, only step0_beam.py and fig_sun.py differ.
+- The Sun, 4,000 times in 2024: from four latitudes between -60 and +60 degrees it stands at most 0.0025 degree from where
+  the centre of the Earth sees it. The beam of the telescope is about 14 degrees wide.
+- Both scripts were run on the LRO-H1 recordings of 2024, in V1.7 and in V1.8. The width of the beam is 14.87 degrees in both
+  (0.0005 degree apart), and the offset of the pointing is 0.28 degree in both (0.0002 apart). The picture of the Sun is the
+  same to the eye. Results made by V1.6 and V1.7 stay valid.
+- The kelvin files and the tables that the Calibrate tab saved from the practice data are the same as those of V1.7, byte for
+  byte, in all four runs below.
+
+The tests of V1.7, repeated on Windows 10 with V1.8. All passed:
+- The Calibrate tab, four times with the same result: both flowgraphs in the Standalone edition (Python 3.14), and both in
+  GNU Radio 3.10 without a visible window. Practice data (made up): receiver 142.8 +- 9.6 K from the hot and cold loads (true
+  value 143.1 K); system temperature against LAB 196 +- 2 K (true value 190 K).
+- A real recording cleaned with both flowgraphs and with the script hi_rfi_clean.py: the same result, channel 128 on
+  1420.405 MHz. The rule for the frequencies: calculated headers of several bandwidths, and 3,000 ezCol headers.
+- The self-test: interference found 100%, clean pixels flagged 0.23%, hydrogen line flagged 0.00%.
+- Both flowgraphs compiled with GNU Radio Companion's compiler.
+- The film of the tour prepared in the Standalone edition without a fault.
+- The manuals were printed to PDF, and the pages with new text were looked at.
+
+Not tested: the whole Milky Way analysis was not run again, only the two scripts that changed. Also not tested: real hot and
+cold loads; recordings of other telescopes; Linux and macOS; the installers on a computer without Python.
+
+======================================================================================================================
+THE V1.7 REPORT
+
+1420MHz Neural Studio V1.7 BETA, 30 December 2026: what was tested
+===================================================================
+New in V1.7: only corrected texts.
+- V1.6 said that ezCon shows the right speeds with the ezRA files that the program saves. Only the frequencies are right.
+  The speeds in ezCon and ezGal stay about 1.15 km/s too low (recordings of 2.4 MHz in 256 channels). This is corrected in
+  the three manuals, the read-me files, the note in the flowgraphs, the comments in the code, and in the V1.6 report below.
+- Easy Radio Astronomy (ezRA) is credited by its link, https://github.com/tedcline/ezRA: in the manuals, the About tab, the
+  report that the Calibrate tab saves, and the description of the script hi_rfi_clean.py.
+
+Compared with V1.6, automatically:
+- All 120 modules and analysis scripts of both flowgraphs and of the Standalone edition: once comments, descriptions, and
+  version numbers and dates are taken away, only the two sentences about ezRA (About tab, saved report) differ.
+- Neither the old credit nor the wrong sentence stands anywhere in the package. The search also looked inside the manuals
+  and scripts that are packed into the flowgraphs.
+- The kelvin files and the table that the Calibrate tab saved from the practice data (Standalone edition, main flowgraph)
+  are the same as those of V1.6, byte for byte.
+
+The tests of V1.6, repeated on Windows 10 with V1.7. All passed:
+- The Calibrate tab, four times with the same result: both flowgraphs in the Standalone edition (Python 3.14), and both in
+  GNU Radio 3.10 without a visible window. Practice data (made up): receiver 142.8 +- 9.6 K from the hot and cold loads (true
+  value 143.1 K); system temperature against LAB 196 +- 2 K (true value 190 K).
+- A real recording cleaned with both flowgraphs and with the script hi_rfi_clean.py: the same result, channel 128 on
+  1420.405 MHz. The rule for the frequencies: calculated headers of several bandwidths, and 3,000 ezCol headers.
+- The self-test: interference found 100%, clean pixels flagged 0.23%, hydrogen line flagged 0.00%.
+- Both flowgraphs compiled with GNU Radio Companion's compiler.
+- The film of the tour prepared in the Standalone edition without a fault, and its pictures looked at.
+- The manuals were printed to PDF, and the pages with new text were looked at.
+
+Not tested: ezCon and ezGal were not run again. The 1.15 km/s are calculated from their way of working out speeds. A comparison
+of three real days with the LAB survey on 29 December 2026 gave 1.1 to 1.9 km/s, errors of the receiver included. The Milky
+Way analysis was not run again, because its calculations have not changed. Also not tested: real hot and cold loads; recordings
+of other telescopes; Linux and macOS; the installers on a computer without Python.
+
+======================================================================================================================
+THE V1.6 REPORT
+
+1420MHz Neural Studio V1.6 BETA, 29 December 2026: what was tested
+===================================================================
+New in V1.6: every channel of an ezCol file lies at the frequency at which ezCol tuned it. Changed: reading and writing
+ezCol files, two analysis scripts (run_all.py, step1_parse.py) and the cleaning script, one new script (channels.py), and
+the Calibrate tab, which is now 1420MHz HI Calibrator V1.1. The networks are the same as in V1.5.
+
+The speeds, against the LAB survey:
+- The Milky Way analysis: steps 1 to 4 were run on all LRO-H1 recordings of 2024 in a new project folder. The speeds of the
+  14 tracks are now 0.1 km/s too low (middle value; from 0.5 too high to 2.5 too low). With earlier versions 1.5 km/s
+  (from 0.75 to 3.5). The two tracks with the largest differences are the northernmost ones (declination 68 and 70 degrees).
+- The files that the Calibrate tab saves, tested in 1420MHz HI Calibrator V1.1 with six real days of 2025 and 2026: the table
+  0.35 km/s too low, files for ezCon 0.0 to 0.8 km/s. Before, it was 1.4 km/s, and 1.2 to 1.8 km/s.
+  [Corrected in V1.7: the values of the files for ezCon were worked out from the frequencies in these files. ezCon and
+  ezGal work out speeds in their own way, and there about 1.15 km/s remain.]
+- A real recording was cleaned with both flowgraphs and with the script hi_rfi_clean.py: the same result. Only the changed
+  spectra and the line with the frequencies differ from the original, and one line is new. Channel 128 lies on 1420.405 MHz.
+- The same recording with the header that 1420MHz Drift Scan Studio writes (first and last channel): the same frequencies. The
+  rule was also tried with calculated headers of several bandwidths, and on 3,000 ezCol headers the addition changes nothing.
+- run_all.py recognises a project folder of an older version by its data.
+
+The Calibrate tab, four times with the same result: both flowgraphs in the Standalone edition (Python 3.14), and both in
+GNU Radio 3.10 without a visible window. Practice data (made up): receiver 142.8 +- 9.6 K from the hot and cold loads (true
+value 143.1 K); system temperature against LAB 196 +- 2 K (true value 190 K).
+
+The rest of the program, on Windows 10:
+- The self-test: interference found 100%, clean pixels flagged 0.23%, hydrogen line flagged 0.00%.
+- Both flowgraphs compiled with GNU Radio Companion's compiler.
+- The film of the tour prepared in the Standalone edition without a fault, and its pictures looked at.
+- The manuals were printed to PDF, and the pages with new text were looked at.
+
+Not tested: a whole analysis with new fits of the Galaxy model (some hours); real hot and cold loads (none have been recorded
+yet); recordings of other telescopes; Linux and macOS; the installers on a computer without Python.
+
+======================================================================================================================
+THE V1.5 REPORT
+
+1420MHz Neural Studio V1.5 BETA, 29 December 2026: what was tested
+===================================================================
+New in V1.5: the tab Calibrate, which is the program 1420MHz HI Calibrator V1.0. Three modules are new in the main
+flowgraph, twelve in the small-blocks flowgraph. The interference network, the cleaning and the Milky Way analysis
+are unchanged: their modules are the same, letter for letter, as in V1.4 (compared during the build).
+
+The Calibrate tab, on Windows 10, four times with the same result: both flowgraphs in the Standalone edition
+(Python 3.14), and both in GNU Radio 3.10 without a visible window.
+- Practice data (made up): receiver 142.8 +- 9.6 K from the hot and cold loads (true value 143.1 K); system
+  temperature against LAB 196 +- 2 K (true value 190 K); share of the beam on the sky 79 +- 5 % (true value 85 %).
+- The results were saved, and the settings were kept.
+
+The calculations of the tab, tested in 1420MHz HI Calibrator V1.0:
+- Directions, speeds and the Sun's position against Astropy: within 0.007 degrees, 0.03 km/s and 0.009 degrees.
+- A simulated overloaded receiver: the overload test finds it and says STOP.
+- Real LRO-H1 recordings of 2024 and of 2025 and 2026. Network, on recordings that were left out of its training:
+  the scatter of the scale was 16 % (one value for all: 30 %) in 2024, and 8 % (12 %) in 2025 and 2026.
+- The files saved for ezCon, from six real days, were read and drawn by ezCon 260906a, ezSky 260109a and ezGal 251123a.
+
+The rest of the program:
+- The self-test: interference found 100%, clean pixels flagged 0.23%, hydrogen line flagged 0.00%.
+- Both flowgraphs compiled with GNU Radio Companion's compiler.
+- The film of the tour prepared in the Standalone edition without a fault, and all its pictures looked at.
+- The manuals were printed to PDF, and all pages with new text were looked at.
+
+Not tested: real hot and cold loads (none have been recorded yet); recordings of other telescopes; Linux and macOS;
+the installers on a computer without Python.
+
+======================================================================================================================
+THE V1.4 REPORT
+
+1420MHz Neural Studio V1.4 BETA, 28 December 2026: what was tested
+===================================================================
+New in V1.4: the Galaxy model of the Milky Way analysis is corrected, and values that the recordings do not
+measure are withdrawn (thickness of the hydrogen layer, outer rotation curve, Oort's constants, masses beyond
+the Sun's orbit, dark matter, warp). The interference network and its settings are those of V1.2 and V1.3.
+
+The Galaxy model, with the 32 LRO-H1 recordings of 2024:
+- The program's default run: four fits from different starting points, on the map that the program makes from the
+  recordings. All settled by themselves, after 5,849 to 12,506 steps. The run took 2 hours 38 minutes.
+- Four free fits and six with one quantity held at a set value, on a map from which a weak false signal of the
+  receiver had been removed. Nine settled; one was stopped by the limit of that time (12,000 steps; the limit is
+  now 20,000). Eight of the ten were then continued, that one among them, and all eight settled.
+- Every finished fit was looked at through a finer, shifted grid of directions that it had not been fitted on.
+  The misfit changed by 0.0001 to 0.0007; more than 0.001 would count as a fault.
+- Four free fits were also checked with separate code and 1500 directions across the beam, on 48 spectra.
+  The largest difference was 0.0055 of the system temperature.
+- The fits gave very different Galaxies. In the default run the misfits lay within 6 % of the lowest, but in places
+  one gas layer was 11 times as thick as another. The fits with held values (a layer of 75 to 450 pc, and an outer
+  curve that falls) all matched within 10 % of the best; one of the free fits on that map was 21 % worse.
+  This is why the program gives no values for these. The free fits are no measurement either, even where they agree.
+
+The program, on Windows 10, with Python 3.14 (Standalone edition) and GNU Radio 3.10 (both flowgraphs):
+- The self-test: interference found 100%, clean pixels flagged 0.23%, hydrogen line flagged 0.00%.
+- Both windows, main and small blocks: 17 checks each, with two finished projects, a project with results of V1.3,
+  and an empty folder. Results of V1.3 are recognised and not shown, and are put aside at the next run.
+- A new user's first run, twice, through the main window of trial builds: an empty project folder, the recordings, and
+  "Run the analysis", with two fits cut short on purpose (2,400 steps). The first run brought out old faults, now
+  mended: the folder for the pictures was missing, and the run ended by calling a script that is not in the program.
+  Without its tick, the interference network would have been missing in a new folder; that is mended too. The second run
+  went from the recordings to the report without an error, in 27 minutes.
+- Both flowgraphs compiled with GNU Radio Companion's compiler. The main one was run in GNU Radio.
+- Films: the tour and the results film prepared in the Standalone edition, the results film in its small-blocks
+  flowgraph, and the tour in GNU Radio, without a fault. One whole results film of 115 seconds was made with a trial
+  build; a speech recogniser heard 98 % of its words as written.
+- The manuals were printed to PDF. Every page of the main one was looked at, and the pages of the others that differ.
+
+Not tested: Linux and macOS; the installers on a computer without Python; the whole Milky Way analysis started from
+GNU Radio; "also fit with held values" on the map that the program makes; recordings of other telescopes.
+
+======================================================================================================================
+THE V1.3 REPORT (what it says about the Milky Way analysis is out of date)
+
+1420MHz Neural Studio V1.3 BETA, 25 December 2026: what was tested
+===================================================================
+New in V1.3: the film maker ("Make a film..."). Nothing else was changed. The analysis scripts,
+the networks and the settings are those of V1.2, and the V1.2 test report below still applies to them.
+
+Tested on Windows 10 with Python 3.12 (radioconda), PyQt5 and GNU Radio 3.10.12:
+- Standalone edition, main flowgraph: tour (17 scenes, 8.3 minutes); results film with a real
+  LRO-H1 recording and a finished Milky Way project (19 scenes, 7.4 minutes); both together
+  (15 minutes). All pictures were looked at, and all words were read against them.
+- The same with awkward input: six odd recordings (very short, empty, all zeros and others) and
+  four odd projects (one fit only, few places, a mirrored map, a damaged result file). Two faults
+  were found in the new part and corrected.
+- Standalone edition, small-blocks flowgraph: films prepared without a fault in the full and in
+  the LRO-H1 package.
+- Both flowgraphs were compiled with GNU Radio Companion's compiler. The main one was run in
+  GNU Radio, and its tour film prepared there without a fault.
+- One whole film of 2 minutes was made, and its sound checked with a speech recogniser: 99% of
+  the words were understood as written.
+- The manual was printed to PDF and its new pages were looked at.
+
+Not tested: Linux and macOS; the installers of the Standalone edition on a computer without
+Python; films without FFmpeg in this program (that way was tested with the film maker alone).
+
+
+======================================================================================================================
+THE V1.2 REPORT
+
+1420MHz Neural Studio V1.2 BETA (171226) - public LRO-H1 build - RELEASE TEST REPORT
+Tested 17 Dec 2026 on Windows 10 Pro, Python 3.14, PyQt5 5.15, matplotlib 3.11, plotly 7.0, as for V1.0 and V1.1: the
+Standalone engine (grlite) with an off-screen display (run_grlite.py from the Galaxy Studio V1.6 build scripts,
+QT_QPA_PLATFORM=offscreen, a fresh temporary home folder for every run), on the packaged Standalone folder of this
+release. GNU Radio is not installed on the test computer, so the .grc files were run in the Standalone engine only
+(the same files as in the two GRC folders: SHA-256 checked identical).
+
+This build: the built-in interference network is the LRO-H1 network (LRO-H1_default.hirfi, threshold 0.796), the
+same network as in V1.0 (weights identical; replay memory identical within float16 rounding).
+New in V1.2: the Stacked spectra tab; the Milky Way analysis scripts of pipeline V1.3 (with stacked_spectra.py);
+marked as an experimental machine-learning project; contact address contact@astronomy.me.uk throughout.
+
+1. neural_studio.py --selftest (packaged Standalone folder) ........................................ OK
+   all packages found; window test OK; built-in network: flag threshold 0.796; synthetic drift scan: interference
+   found 100%, clean pixels flagged 0.23%, hydrogen line flagged 0.00%; stacked-spectra view (new): traces per stack
+   l 90, b 11, drift 72, Rt 46; distance axis with tilt and a 3D view drawn - OK.
+   Note: V1.0 printed 0.24% because its self-test ran at threshold 0.5 (it did not load the network's calibrated
+   threshold first); this build at threshold 0.5 gives exactly the V1.0 numbers (100% / 0.24% / 0.00%).
+2. Both flowgraphs, as shipped, off-screen (fresh home folder), with the LRO-H1 drift scans of the test data set and
+   the results of the Milky Way analysis (map 1, and map 2 for the comparison) .......................... OK
+   window title "1420MHz Neural Studio V1.2 BETA (171226)"; tabs Clean, Review & teach, Train, Model, Milky Way,
+   3D maps, Stacked spectra, About; network "LRO-H1 default", threshold 0.7959; Model tab: Back to the built-in
+   network (no second network); About tab: Status: Experimental paragraph, contact@astronomy.me.uk.
+   Clean of 240105 (ezCol) and Review & teach of the same file: OK.
+   Stacked spectra, both flowgraphs: stack by l (36 traces, 3 arm ridge-lines), b (48), drift-scan order (309) and
+   tangent-point radius (26 traces, 3 arm ridges), each in 2D and 3D; x axis frequency, kinematic distance (also near
+   only) and Galactocentric radius; residuals + smoothing + normalise + tilt; 3D ribbons / lines / surface coloured
+   by position and by power; click on a trace (front-most visible trace picked; spectrum window opens); interactive
+   3D HTML written; CSV and SVG export; comparison with map 2 (one stack two colours, and side by side); animation
+   starts and stops; GIF written; the 3D maps tab's Stacked spectra button opens the tab.
+   40 checks per flowgraph (main and small blocks), 0 failed; the manuals window (F1) has the embedded V1.2 manuals.
+3. Release ZIP: integrity test of every member (zipfile testzip) and SHA-256 of every file against
+   RELEASE_MANIFEST_SHA256.json; the launcher's bundled-flowgraph SHA-256 table against the two .grc files ....... OK
+4. Deep scan of the release ZIP (every file, nested ZIP archives, the base64 / zlib payloads inside the .grc files -
+   embedded scripts, network, manuals - and the text of the Word manuals) for names of other data sets and
+   observers, private addresses and draft papers ..................................................... no hits
+Not tested here (unchanged): Train (needs a long run), the installers, GNU Radio Companion itself.
