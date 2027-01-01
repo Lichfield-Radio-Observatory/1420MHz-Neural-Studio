@@ -52,15 +52,15 @@ In the data behind these pictures, a weak false signal of the receiver was remov
 
 A telescope that does not move sees one circle of declination in one turn of the Earth. The Declination scan tab draws the hydrogen line along such a circle for any declination from -90° to +90°. The chart shows the sky round the celestial pole with the circle in red; the pale band is the width of the beam, and the grey clouds are the hydrogen of the whole sky. Below it are right ascension against speed as contours, and the same as a surface.
 
-![Hydrogen line drift scan at declination +60 degrees, from the LAB survey through a 15 degree beam](docs/declination_scan_Dec60.png)
+![Hydrogen line drift scan at declination +41.3 degrees, from recordings of LRO-H1](docs/recordings_Dec41_3.png)
 
-This plate shows the LAB survey (Kalberla et al. 2005, in steps of 10 km/s), blurred to a beam of 15°. It is not a measurement of LRO-H1. Your own recordings and their neural model can be drawn for the declinations that you recorded; their kelvin scale is rough. Stars and constellations are there to find your way.
+This plate is a measurement: recordings of LRO-H1 at declination +41.3°, made from 26 to 29 June 2024. The circle crosses the Milky Way twice, near 5 h in Auriga and Perseus and near 20.5 h in Cygnus. Its kelvin scale is that of the analysis, set from the hydrogen near the Sun, and is rough. Recordings and their neural model can be drawn for the declinations that you recorded; the LAB survey (Kalberla et al. 2005, in steps of 10 km/s), blurred to your beam, can be drawn for any declination. Stars and constellations are there to find your way.
 
 **Other circles (V2.1).** With *Scan along* the same hydrogen can be cut another way: along one right ascension from pole to pole, once round the sky at one elevation for your latitude, longitude and a time in UTC, or along any great circle at an angle to the celestial equator that you choose. For these the chart is a map of the whole sky. From the LAB survey they work anywhere. Your recordings have only the places within 2° of a drift scan, and nothing is filled in between.
 
-![Hydrogen along the great circle at 62.9 degrees to the equator from right ascension 18 h 52 m, the plane of the Milky Way, from the LAB survey through a 15 degree beam](docs/great_circle_Milky_Way.png)
+![Hydrogen along the great circle at 62.9 degrees to the equator from right ascension 18 h 52 m, the plane of the Milky Way, from recordings of LRO-H1](docs/recordings_great_circle_Milky_Way.png)
 
-This plate follows the plane of the Milky Way: a great circle at 62.9° to the equator that crosses it at 18.86 h. Again it is the LAB survey, not a measurement of LRO-H1.
+This plate follows the plane of the Milky Way: a great circle at 62.9° to the equator that crosses it at 18.86 h. It is made from recordings of LRO-H1 of 5 June to 4 November 2024. Of the 180 places along the circle, 38 lie within 2° of a drift scan and show it; the others are empty: no drift scan was made there, or that part of the plane never rises for the telescope.
 
 **The curve (V2.3).** A wide plate has a fourth picture between the contour map and the surface: the brightest hydrogen of every place along the circle. From your recordings and their neural model its left axis is in decibels above the noise of your receiver, 10 log10(1 + T/Tsys). The analysis keeps every spectrum as a ratio to that noise, so the decibels need no calibration. The right axis gives the same curve in kelvin on the rough scale of the analysis. Along a circle of right ascension the curve runs against declination. From the LAB survey the curve is in kelvin only. These are the decibels of the brightest speed of each place, not the rise of the total power of the whole band.
 
