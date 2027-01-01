@@ -62,17 +62,25 @@ This plate shows the LAB survey (Kalberla et al. 2005, in steps of 10 km/s), blu
 
 This plate follows the plane of the Milky Way: a great circle at 62.9° to the equator that crosses it at 18.86 h. Again it is the LAB survey, not a measurement of LRO-H1.
 
+**The curve (V2.3).** A wide plate has a fourth picture between the contour map and the surface: the brightest hydrogen of every place along the circle. From your recordings and their neural model its left axis is in decibels above the noise of your receiver, 10 log10(1 + T/Tsys). The analysis keeps every spectrum as a ratio to that noise, so the decibels need no calibration. The right axis gives the same curve in kelvin on the rough scale of the analysis. Along a circle of right ascension the curve runs against declination. From the LAB survey the curve is in kelvin only. These are the decibels of the brightest speed of each place, not the rise of the total power of the whole band.
+
+![Hydrogen line drift scan at declination +19.8 degrees from recordings of LRO-H1, with the curve of the brightest hydrogen in decibels and kelvin](docs/recordings_Dec19_8_with_curve.png)
+
+This plate is a measurement: recordings of LRO-H1 of 29 September 2024 along declination +19.8°, after the Milky Way analysis. Its kelvin scale is rough.
+
+**Limitations report (V2.2).** The button *Limitations report...* on the Milky Way tab writes down, as a Word document or a web page, what the neural Galaxy model of your project can and cannot tell: the recordings behind it and their gaps, the beam, the interference, the two brightness scales, every fit, how well the model matches, what is not measured, what was adopted and assumed. Every number in it is read from your project folder.
+
 **On the title (V2.0).** Five fields put your observatory, its location, the dates, the author or scientist and the equipment under the title of a plate. They are empty at first, and the program keeps what you type on your computer only.
 
 ## Three versions (the same program)
 
 | Folder | How to run |
 |---|---|
-| `1420MHz_Neural_Studio_V2.1_GRC/` | Open the `.grc` in GNU Radio Companion 3.10+ |
-| `1420MHz_Neural_Studio_V2.1_small_blocks_GRC/` | The same, its code split into small blocks (see the Block Guide) |
-| `1420MHz_Neural_Studio_Standalone_V2.1/` | No GNU Radio: run `_1_INSTALL_...` once, then `_2_RUN_...` |
+| `1420MHz_Neural_Studio_V2.3_GRC/` | Open the `.grc` in GNU Radio Companion 3.10+ |
+| `1420MHz_Neural_Studio_V2.3_small_blocks_GRC/` | The same, its code split into small blocks (see the Block Guide) |
+| `1420MHz_Neural_Studio_Standalone_V2.3/` | No GNU Radio: run `_1_INSTALL_...` once, then `_2_RUN_...` |
 
-All three are in [`1420MHz_Neural_Studio_V2.1_LRO-H1_Complete_311226/`](1420MHz_Neural_Studio_V2.1_LRO-H1_Complete_311226), with the manuals in its `Manuals/` folder (they also open inside the program with F1). `Check_1420MHz_Neural_Studio.bat` in the Standalone folder runs the self-test.
+All three are in [`1420MHz_Neural_Studio_V2.3_LRO-H1_Complete_311226/`](1420MHz_Neural_Studio_V2.3_LRO-H1_Complete_311226), with the manuals in its `Manuals/` folder (they also open inside the program with F1). `Check_1420MHz_Neural_Studio.bat` in the Standalone folder runs the self-test.
 
 ## Milky Way analysis pipeline (command line)
 
@@ -82,7 +90,7 @@ All three are in [`1420MHz_Neural_Studio_V2.1_LRO-H1_Complete_311226/`](1420MHz_
 
 The [latest release](../../releases/latest) has:
 
-- `1420MHz_Neural_Studio_V2.1_LRO-H1_Complete_311226.zip`: the whole program, all three versions, with the manuals.
+- `1420MHz_Neural_Studio_V2.3_LRO-H1_Complete_311226.zip`: the whole program, all three versions, with the manuals.
 - `Milky_Way_HI_pipeline_V1.6_public_301226.zip`: the command-line pipeline.
 
 ## The RFI tools on their own
@@ -91,7 +99,11 @@ The same neural-network interference cleaning is available on its own (a desktop
 
 ## Version note
 
-**V2.1 (31 Dec 2026)** lets the Declination scan tab also scan along a circle of right ascension, a circle of elevation, or any great circle. Scans along a circle of declination are unchanged.
+**V2.3 (31 Dec 2026)** adds the curve of the brightest hydrogen, in decibels and kelvin, to wide plates of the Declination scan tab.
+
+**V2.2 (31 Dec 2026, not released here)** added the limitations report of the neural Galaxy model on the Milky Way tab.
+
+**V2.1 (31 Dec 2026)** let the Declination scan tab also scan along a circle of right ascension, a circle of elevation, or any great circle. Scans along a circle of declination are unchanged.
 
 **V2.0 (31 Dec 2026, not released here)** put the observatory, its location, the dates, the author and the equipment on the title of a plate.
 
